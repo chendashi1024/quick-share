@@ -15,15 +15,6 @@ accepts@^1.3.5:
     mime-types "~2.1.34"
     negotiator "0.6.3"
 
-across-env@^2.0.2:
-  version "2.0.2"
-  resolved "https://registry.npmmirror.com/across-env/-/across-env-2.0.2.tgz#72cb8a51a019b73ddea9c40c6dbf7ac92a662041"
-  integrity sha512-lHZJ22EeCI34z6X7S3a4QNwSfrZk/qFtX+EGSaL4HI1ylXG8LJ/jRkcNQLRc133rz3bzWUjW2sVWzyzTdxa1+Q==
-  dependencies:
-    crypto-js "^3.1.9-1"
-    js-cookie "^2.2.0"
-    lodash "^4.17.11"
-
 anymatch@~3.1.2:
   version "3.1.3"
   resolved "https://registry.npmmirror.com/anymatch/-/anymatch-3.1.3.tgz#790c58b19ba1720a84205b57c618d5ad8524973e"
@@ -125,11 +116,6 @@ cross-spawn@^7.0.1:
     path-key "^3.1.0"
     shebang-command "^2.0.0"
     which "^2.0.1"
-
-crypto-js@^3.1.9-1:
-  version "3.3.0"
-  resolved "https://registry.npmmirror.com/crypto-js/-/crypto-js-3.3.0.tgz#846dd1cce2f68aacfa156c8578f926a609b7976b"
-  integrity sha512-DIT51nX0dCfKltpRiXV+/TVZq+Qq2NgF4644+K7Ttnla7zEzqc+kjJyiB96BHNyUTBxyjzRcZYpUdZa+QAqi6Q==
 
 debug@^3.1.0, debug@^3.2.7:
   version "3.2.7"
@@ -313,11 +299,6 @@ isexe@^2.0.0:
   resolved "https://registry.npmmirror.com/isexe/-/isexe-2.0.0.tgz#e8fbf374dc556ff8947a10dcb0572d633f2cfa10"
   integrity sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==
 
-js-cookie@^2.2.0:
-  version "2.2.1"
-  resolved "https://registry.npmmirror.com/js-cookie/-/js-cookie-2.2.1.tgz#69e106dc5d5806894562902aa5baec3744e9b2b8"
-  integrity sha512-HvdH2LzI/EAZcUwA8+0nKNtWHqS+ZmijLA30RwZA0bo7ToCckjK5MkGhjED9KoRcXO6BaGI3I9UIzSA1FKFPOQ==
-
 keygrip@~1.1.0:
   version "1.1.0"
   resolved "https://registry.npmmirror.com/keygrip/-/keygrip-1.1.0.tgz#871b1681d5e159c62a445b0c74b615e0917e7226"
@@ -383,11 +364,6 @@ koa@^2.14.1:
     statuses "^1.5.0"
     type-is "^1.6.16"
     vary "^1.1.2"
-
-lodash@^4.17.11:
-  version "4.17.21"
-  resolved "https://registry.npmmirror.com/lodash/-/lodash-4.17.21.tgz#679591c564c3bffaae8454cf0b3df370c3d6911c"
-  integrity sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==
 
 media-typer@0.3.0:
   version "0.3.0"
@@ -537,11 +513,6 @@ setprototypeof@1.2.0:
   version "1.2.0"
   resolved "https://registry.npmmirror.com/setprototypeof/-/setprototypeof-1.2.0.tgz#66c9a24a73f9fc28cbe66b09fed3d33dcaf1b424"
   integrity sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==
-
-sf-copy-to-clipboard@^1.0.0:
-  version "1.0.0"
-  resolved "https://registry.npmmirror.com/sf-copy-to-clipboard/-/sf-copy-to-clipboard-1.0.0.tgz#c456037323b5df9a9ae136be3bab30ab6bb49dad"
-  integrity sha512-hJoB/FUYs9anrq5HL9x7/xDhxKTbQpm1HcP2YSTINHu/NGGWEfaXgrKqIZiHn6qRFMJypqfWAQxx7xpKnsEHrw==
 
 shebang-command@^2.0.0:
   version "2.0.0"
