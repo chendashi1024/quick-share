@@ -33,20 +33,17 @@ function server(url, fileName) {
     // 复制中文
     // exec('clip').stdin.end(iconv.encode('别不信', 'gbk'));
     exec("clip").stdin.end(address);
-    console.log(`server i run at ${address}`);
+    console.log(`当前共享地址为： ${address}`);
   });
 }
 
 // 获取文件名
-function getFileName(fullPath = "") {
+function getFileName(defaultFullPath = "") {
+  const fullPath = defaultFullPath.replace(/(”|“)/g, "");
+
   let file_name = fullPath.replace(/(.*\\)*([^.]+).*/gi, "$2");
   let file_ext = fullPath.replace(/.+\./, "");
-  file_ext = file_ext.replace(/(”|“)/, "");
-
   let filePath = fullPath.replace(`\\${file_name}.${file_ext}`, "");
-
-  filePath = filePath.replace(/\\/, "/");
-  filePath = filePath.replace(/“/, "").replace(/”/, "");
 
   return {
     filePath,
@@ -56,8 +53,8 @@ function getFileName(fullPath = "") {
 
 const args = process.argv.slice(2);
 const { filePath, fileName } = getFileName(args[0]);
-console.log("fileName: ", fileName);
-console.log("filePath: ", filePath);
+// console.log("fileName: ", fileName);
+// console.log("filePath: ", filePath);
 
 // 启动
 server(filePath, fileName);
