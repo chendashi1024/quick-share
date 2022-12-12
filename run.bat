@@ -1,5 +1,5 @@
 @echo off
 
-cmd /k "cd /d %~dp0&&yarn run start %*"
+cmd /k "cd /d %~dp0&&node ./main.js %*"
 
 pause
