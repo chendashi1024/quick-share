@@ -50,10 +50,15 @@ function server(url, fileName) {
   app.listen(8889, () => {
     let address = `http://${ipAddress}:8889/${fileName}`;
 
-    // 复制中文
-    // exec('clip').stdin.end(iconv.encode('别不信', 'gbk'));
-    exec("clip").stdin.end(address);
-    console.log(`当前共享地址为： ${address}`);
+    if (isHasChinese(address)) {
+      // 复制中文，否则会乱码
+      exec("clip").stdin.end(iconv.encode(address, "gbk"));
+    } else {
+      exec("clip").stdin.end(address);
+    }
+    console.log(
+      `当前共享地址为： ${address} （已复制到剪切板，ctrl+v直接粘贴）`
+    );
   });
 }
 
