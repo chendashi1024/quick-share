@@ -1,5 +1,5 @@
-const Koa = require("koa");
-const koaStatic = require("koa-static");
+const express = require("express");
+const serveIndex = require("serve-index");
 const os = require("os");
 const { exec } = require("child_process");
 // 复制中文
@@ -32,12 +32,21 @@ function getFileName(defaultFullPath = "") {
   const fullPath = defaultFullPath.replace(/(”|“)/g, "");
 
   let file_name = fullPath.replace(/(.*\\)*([^.]+).*/gi, "$2");
-  let file_ext = fullPath.replace(/.+\./, "");
-  let filePath = fullPath.replace(`\\${file_name}.${file_ext}`, "");
+  let file_ext;
+  let filePath = fullPath;
+
+  if ((file_ext, /.+\./.test(fullPath))) {
+    // 文件
+    file_ext = fullPath.replace(/.+\./, "");
+    filePath = fullPath.replace(`\\${file_name}.${file_ext}`, "");
+  }
+
+  // console.log("file_ext: ", file_ext, /.+\./.test(fullPath));
+  // console.log("filePath: ", filePath);
 
   return {
     filePath,
-    fileName: file_name + "." + file_ext,
+    fileName: file_ext ? file_name + "." + file_ext : "",
   };
 }
 
@@ -45,8 +54,10 @@ function getFileName(defaultFullPath = "") {
 function server(url, fileName) {
   const ipAddress = getIpAddress();
 
-  const app = new Koa();
-  app.use(koaStatic(url));
+  const app = new express();
+  app.use(express.static(url));
+  app.use("/", serveIndex(url, { icons: true, view: "details" }));
+
   app.listen(8889, () => {
     let address = `http://${ipAddress}:8889/${fileName}`;
 
@@ -56,6 +67,7 @@ function server(url, fileName) {
     } else {
       exec("clip").stdin.end(address);
     }
+
     console.log(
       `当前共享地址为： ${address} （已复制到剪切板，ctrl+v直接粘贴）`
     );
