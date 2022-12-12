@@ -14,7 +14,6 @@
     "nodemon": "^2.0.20"
   },
   "devDependencies": {
-    "cross-env": "^7.0.3",
     "iconv-lite": "^0.6.3"
   }
 }
