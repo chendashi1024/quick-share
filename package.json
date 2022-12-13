@@ -4,9 +4,17 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node ./main.js"
+    "start": "node ./index.js",
+    "build": "pkg -t win ./package.json"
   },
   "author": "",
+  "bin": "index.js",
+  "pkg": {
+    "targets": [
+      "node14-win-arm64"
+    ],
+    "outputPath": "dist"
+  },
   "license": "ISC",
   "dependencies": {
     "express": "^4.18.2",

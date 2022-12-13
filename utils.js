@@ -74,7 +74,20 @@ function server(url, fileName) {
   });
 }
 
+// 新增注册表
+function addRegisterList(keyPath, value) {
+  return new Promise((resolve, reject) => {
+    try {
+      const result = exec(`reg add ${keyPath} /d ${value} /f`);
+      resolve(result);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
 module.exports = {
   server,
   getFileName,
+  addRegisterList,
 };
