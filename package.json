@@ -2,23 +2,23 @@
   "name": "local-static-server",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "main.js",
   "scripts": {
-    "start": "node ./index.js",
-    "build": "pkg -t win ./package.json"
+    "start": "node ./main.js",
+    "build": "pkg ."
   },
   "author": "",
-  "bin": "index.js",
+  "bin": "main.js",
   "pkg": {
     "targets": [
-      "node14-win-arm64"
+      "node14-win-x64"
     ],
     "outputPath": "dist"
   },
   "license": "ISC",
   "dependencies": {
     "express": "^4.18.2",
-    "serve-index": "^1.9.1"
+    "serve-service": "^1.9.1"
   },
   "devDependencies": {
     "iconv-lite": "^0.6.3"
