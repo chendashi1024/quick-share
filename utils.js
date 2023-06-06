@@ -35,7 +35,7 @@ function getFileName(defaultFullPath = "") {
   let file_ext;
   let filePath = fullPath;
 
-  if ((file_ext, /.+\./.test(fullPath))) {
+  if (/.+\./.test(fullPath)) {
     // 文件
     file_ext = fullPath.replace(/.+\./, "");
     filePath = fullPath.replace(`\\${file_name}.${file_ext}`, "");
